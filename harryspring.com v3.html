@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harry Spring · Personal Site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #F9F8F6;
+      --bg-card: #FFFFFF;
+      --forest-dark: #1E2B25;
+      --forest-green: #2E4F40;
+      --sunset-orange: #D96C43;
+      --earth-tone: #A68A6B;
+      --ink-main: #1C2421;
+      --ink-muted: #5A6661;
+      --line-light: #E6E3DC;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink-main);
+      line-height: 1.75;
+      padding: 0 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    /* 顶部细小彩条 */
+    .color-bar {
+      display: flex;
+      height: 3px;
+      margin-top: 18px;
+      border-radius: 2px;
+      overflow: hidden;
+      opacity: 0.85;
+    }
+    .color-bar span { flex: 1; }
+    .color-bar span:nth-child(1) { background: var(--sunset-orange); }
+    .color-bar span:nth-child(2) { background: var(--earth-tone); }
+    .color-bar span:nth-child(3) { background: var(--forest-green); }
+
+    /* Navigation - 增强点击感 */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px 0 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--forest-dark);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .logo:hover { color: var(--sunset-orange); }
+
+    .nav-links { display: flex; gap: 12px; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--forest-dark);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      transition: all 0.3s ease;
+      letter-spacing: 0.02em;
+    }
+
+    /* 悬浮时浮现边框和淡淡的背景 */
+    .nav-links a:hover {
+      background-color: #F0EDE6;
+      border-color: var(--earth-tone);
+      color: var(--sunset-orange);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+      padding: 50px 0 76px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 3.2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--forest-dark);
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 620px;
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    .hero .sub-note {
+      font-size: 0.85rem;
+      color: var(--earth-tone);
+      border-left: 2px solid var(--earth-tone);
+      padding-left: 14px;
+      margin-top: 28px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 4px;
+      box-shadow: 16px 16px 0 rgba(166, 138, 107, 0.15);
+    }
+
+    .hero-photo .photo-caption {
+      font-size: 0.75rem;
+      color: #999;
+      margin-top: 12px;
+      letter-spacing: 0.04em;
+      text-align: right;
+      font-style: italic;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Banner */
+    .nature-banner {
+      position: relative;
+      height: 300px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 76px;
+    }
+
+    .nature-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nature-banner .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(30,43,37,0) 40%, rgba(30,43,37,0.7) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 32px 40px;
+    }
+
+    .nature-banner .banner-overlay p {
+      color: #fff;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.02em;
+      max-width: 520px;
+      line-height: 1.4;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #888;
+      font-weight: 500;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line-light);
+      padding-bottom: 12px;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 32px;
+      margin-bottom: 76px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 6px;
+      padding: 32px 28px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line-light);
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+    }
+
+    /* 卡片悬浮强化 */
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+      border-color: var(--earth-tone);
+    }
+
+    .card .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sunset-orange);
+      margin-bottom: 14px;
+    }
+
+    .card:nth-child(2) .tag { color: var(--forest-green); }
+    .card:nth-child(3) .tag { color: var(--earth-tone); }
+
+    .card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--forest-dark);
+      line-height: 1.35;
+      transition: color 0.3s ease;
+    }
+    .card:hover h3 { color: var(--sunset-orange); }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      flex-grow: 1;
+      font-weight: 300;
+      margin-bottom: 16px;
+    }
+
+    /* 明确的阅读按钮 */
+    .read-btn {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--forest-green);
+      margin-top: auto;
+      transition: color 0.2s;
+    }
+    .read-btn span {
+      margin-left: 4px;
+      transition: transform 0.2s;
+    }
+    .card:hover .read-btn { color: var(--sunset-orange); }
+    .card:hover .read-btn span { transform: translate(3px, -3px); }
+
+    .card .meta {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: #999;
+      letter-spacing: 0.04em;
+      font-style: italic;
+      font-family: 'Playfair Display', Georgia, serif;
+      padding-top: 16px;
+      border-top: 1px solid #F4F1EC;
+    }
+
+    /* Upcoming Card */
+    .card.upcoming {
+      background: transparent;
+      border: 1px dashed #D1C7B8;
+      box-shadow: none;
+      cursor: default;
+    }
+    .card.upcoming:hover { transform: none; box-shadow: none; border-color: #D1C7B8; }
+    .card.upcoming:hover h3 { color: #777; }
+    .card.upcoming h3 { color: #777; }
+    .card.upcoming .tag { color: #999; }
+    .card.upcoming .meta { color: #A69B8D; border-top-color: transparent; }
+
+    /* Video Card */
+    .card.video {
+      background: var(--forest-dark);
+      border-color: var(--forest-dark);
+    }
+    .card.video h3 { color: #fff; }
+    .card.video p { color: #C0CAC6; }
+    .card.video .tag { color: var(--sunset-orange); }
+    .card.video .meta { color: #8A958F; border-top-color: rgba(255,255,255,0.1); }
+    .card.video .read-btn { color: var(--sunset-orange); }
+    .card.video:hover { border-color: var(--sunset-orange); box-shadow: 0 16px 40px rgba(0,0,0,0.2); }
+
+    /* About */
+    .about-box {
+      background: #F2EFEB;
+      border-radius: 4px;
+      padding: 40px;
+      margin-bottom: 76px;
+      border-left: 3px solid var(--earth-tone);
+    }
+
+    .about-box h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin-bottom: 16px;
+      font-size: 1.4rem;
+      color: var(--forest-dark);
+    }
+
+    .about-box p { color: var(--ink-muted); margin-bottom: 16px; font-size: 0.98rem; font-weight: 300; }
+    
+    /* 醒目的邮件按钮 */
+    .email-btn {
+      display: inline-block;
+      background-color: var(--sunset-orange);
+      color: #fff !important;
+      padding: 10px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(217, 108, 67, 0.25);
+      margin-top: 8px;
+      border: none;
+    }
+    .email-btn:hover {
+      background-color: #C65A34;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(217, 108, 67, 0.35);
+    }
+
+    /* Footer - 强化 Back to top 按钮 */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--line-light);
+      color: #999;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-weight: 300;
+    }
+
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #EFECE6;
+      color: var(--forest-dark);
+      padding: 8px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+      border: 1px solid var(--line-light);
+    }
+    
+    .back-to-top:hover {
+      background: var(--forest-green);
+      color: #fff;
+      border-color: var(--forest-green);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(46, 79, 64, 0.2);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(249, 248, 246, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border-radius: 6px;
+      max-width: 760px;
+      width: 100%;
+      padding: 56px 64px;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.08);
+      margin: 20px 0 60px;
+      border: 1px solid var(--line-light);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #F2EFEB;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--forest-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .modal-close:hover { background: var(--sunset-orange); color: #fff; transform: rotate(90deg); }
+
+    .modal .article-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sunset-orange);
+      margin-bottom: 12px;
+    }
+
+    .modal h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: var(--forest-dark);
+    }
+
+    .modal .article-meta {
+      font-size: 0.82rem;
+      color: #999;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line-light);
+      font-style: italic;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .modal .article-body { font-size: 1rem; color: #333; font-weight: 300; }
+    .modal .article-body h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.15rem;
+      margin: 36px 0 12px;
+      color: var(--forest-dark);
+      font-weight: 500;
+    }
+    .modal .article-body p { margin-bottom: 18px; }
+    .modal .article-body .cn { line-height: 1.9; font-weight: 400; }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 40px; }
+      .hero-photo img { height: 320px; }
+      .hero h1 { font-size: 2.6rem; }
+      .modal { padding: 40px 32px; }
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2.1rem; }
+      nav { flex-direction: column; align-items: flex-start; }
+      .nav-links { flex-wrap: wrap; gap: 8px; }
+      footer { flex-direction: column; align-items: flex-start; }
+      .modal h2 { font-size: 1.6rem; }
+      .nature-banner { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="color-bar">
+      <span></span><span></span><span></span>
+    </div>
+
+    <nav>
+      <a href="#" class="logo">Harry Spring</a>
+      <div class="nav-links">
+        <a href="#articles">Essays</a>
+        <a href="#videos">Videos</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <h1>Learning, observing, and the quiet art of paying attention.</h1>
+        <p>I'm Harry Spring, a student at Zhixin High School. I spend my time reading, writing, practicing the violin, and studying how we learn what we learn.</p>
+        <p>I believe that good ideas, much like old forests, need space and time to grow. This is my digital garden — a quiet place where I collect my thoughts, essays, and the occasional reflection.</p>
+        <p class="sub-note">Guangzhou · Est. 2026</p>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80" alt="Misty mountains at sunrise">
+        <div class="photo-caption">Stillness, like a mountain.</div>
+      </div>
+    </header>
+
+    <div class="nature-banner">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=80" alt="Sunlight through a forest stream">
+      <div class="banner-overlay">
+        <p>“The clearest way into the Universe is through a forest wilderness.” — John Muir</p>
+      </div>
+    </div>
+
+    <section id="articles">
+      <div class="section-title">Recent Essays</div>
+      <div class="grid">
+
+        <div class="card" onclick="openModal('modal-zhongkao')">
+          <div class="tag">Reflection · 中文</div>
+          <h3>How I Prepared for the Zhongkao</h3>
+          <p>From insomnia and broken plans to finding a rhythm — an honest account of the small things that actually helped during my final year of junior high.</p>
+          <div class="read-btn">Read essay <span>↗</span></div>
+          <div class="meta">2026 · 12 min read</div>
+        </div>
+
+        <div class="card" onclick="openModal('modal-language')">
+          <div class="tag">Learning · English</div>
+          <h3>First Language vs. Second Language</h3>
+          <p>Why the first language feels effortless and the second doesn't — sensitive periods, internal speech, declarative memory, and what it might mean for how we learn.</p>
+          <div class="read-btn">Read essay <span>↗</span></div>
+          <div class="meta">2026 · 5 min read</div>
+        </div>
+
+        <div class="card upcoming">
+          <div class="tag">In the Works</div>
+          <h3>Notes on Productivity & Craft</h3>
+          <p>I'm currently organizing my thoughts on deep work, time management, and how to build a sustainable creative practice.</p>
+          <div class="read-btn" style="color: #A69B8D;">Coming soon <span>...</span></div>
+          <div class="meta">Coming soon</div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="videos">
+      <div class="section-title">Recent Videos</div>
+      <div class="grid">
+               <div class="card video" style="cursor: default;">
+                  <div class="card video" style="cursor: default;">
+          <div class="tag">Self Introduction</div>
+          <h3>Introducing Myself</h3>
+          
+          <!-- 视频封面与播放器容器 -->
+          <div class="video-wrapper" onclick="playBili(this)" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 4px; margin: 16px 0; background: #000; cursor: pointer;">
+            <!-- 你的照片封面 -->
+            <img src="cover.jpg" alt="Harry Spring video cover" style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; object-position: center 20%;">
+            <!-- 播放按钮 -->
+            <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background: rgba(30,43,37,0.2); transition: background 0.3s;" onmouseover="this.style.background='rgba(30,43,37,0.4)'" onmouseout="this.style.background='rgba(30,43,37,0.2)'">
+              <span style="width:64px; height:64px; border-radius:50%; background:var(--sunset-orange); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.4rem; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">▶</span>
+            </div>
+          </div>
+          
+          <div class="meta">Self Introduction · 2026</div>
+        </div>
+          <div class="meta">Self Introduction · 2026</div>
+        </div>
+        <div class="card upcoming" style="cursor: default;">
+          <div class="tag">In the Works</div>
+          <h3>More to come</h3>
+          <p>I'm experimenting with a few new video formats. They will find their way here when they're ready.</p>
+          <div class="meta">Coming soon</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title">About</div>
+      <div class="about-box">
+        <h3>About Harry</h3>
+        <p>I am a high school freshman at Zhixin, and I just finished junior high a couple of months ago. My real name is 叶子扬. I'm interested in novel-writing, tennis, musicals, violin, painting, reading, productivity, and learning methods.</p>
+        <p>I don't update very often because of school, but when I do, I try to put something meaningful here. If you'd like to reach out, feel free to drop me an email.</p>
+        
+
+        <a href="mailto:harry_yeziyang@163.com" class="email-btn">Say Hello At My Mailbox↗</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Harry Spring. All rights reserved.</span>
+      <a href="#" class="back-to-top">Back to top <span>↑</span></a>
+    </footer>
+
+  </div>
+
+  <!-- Modal: Zhongkao article -->
+  <div class="modal-overlay" id="modal-zhongkao">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-zhongkao')">✕</button>
+      <div class="article-tag">Reflection · 中文</div>
+      <h2>How I Prepared for the Zhongkao</h2>
+      <div class="article-meta">2026 · 12 min read · 叶子扬</div>
+      <div class="article-body cn">
+        <p><strong>【学生个人档案】</strong></p>
+        <p>叶子扬<br>
+        广州市执信中学2026届初三毕业生<br>
+        · 高中录取学校：广州市执信中学<br>
+        · 中考总分：767<br>
+        · 单科优势：语文 115；历史 87；化学 97<br>
+        · 备考关键词：平稳心态 · 专时专用 · 考后复盘 · 合理规划 · 善待自己</p>
+
+        <p>中考成绩出来的那天，我自己也有些意外。但回头想想，这个分数并不是因为哪一次超常发挥，而是这一年里，我慢慢做对了几件事。初三这一年，我从失眠、计划崩盘、情绪失控，到逐渐找到节奏，经历了不少波折。在这里我想把这些真实的经历和体会分享出来，或许能给正在备考的你一点参考。</p>
+
+        <h3>一、调整备考心态，停止苛责自己，防止自乱阵脚</h3>
+        <p>如果说备考路上有什么是我最先要面对的难关，那一定是心态。</p>
+        <p>一模前的一个月，我几乎每晚都要到凌晨一点才能入睡。越是强迫自己早睡，越是清醒；越是清醒，第二天的状态就越差。更让我焦虑的是，越担心失眠，失眠就越严重，形成了一个恶性循环。那段时间，我在学习以外的其他方面也恰巧遇到了一些变化，导致我的情绪变得异常脆弱，学习效率也大打折扣。现在回头看，我当时最大的问题并不是失眠本身，而是我对失眠的过度恐惧。</p>
+        <p>后来，我去找了我的班主任卓健民老师倾诉。卓老师很耐心地告诉我：备考阶段失眠其实很常见，是压力下身体的正常反应，不是我的错，不必为此自责。如果睡不着，就闭目养神，顺其自然；即便真的一整夜没睡好，也要相信，考试考的是硬实力，失眠的影响在扎实的功底面前是微不足道的。</p>
+        <p>这番话让我一下子释然了。我开始尝试放过自己，不再强迫入睡，也不再因为一次没睡好就否定一整天的状态。慢慢地，睡眠反而恢复了正常。我最大的体会是：当你处于低谷、心态波动的时候，最好的做法不是继续逼迫自己，而是接纳当下的状态，给自己一点缓冲的空间。过分苛责自己，反而最容易自乱阵脚。</p>
+
+        <h3>二、专时专用，用最少的时间做最精的事</h3>
+        <p>心态调整过来之后，我开始重新审视自己的学习效率。</p>
+        <p>我发现一个现象：有些同学学习时间比我长得多，周末整天泡在图书馆，但效果并不理想。观察之后我注意到，他们的手机消息提示音几乎没有中断过。我自己也深有体会——正沉浸在一道几何题里，灵感快要浮现的时候，旁边手机“叮”的一声，思路瞬间就断了。回完消息再想回到刚才的状态，往往要花很长时间，甚至再也找不回来。我一度以为是自己的意志力不够，专注力太差，后来读了一些书才明白，这是大脑的工作机制决定的——专注力一旦被打断，重新进入状态的成本远比我们想象的要高。每一次任务切换，大脑都需要重新适应，消耗的是我们每天有限的意志力。当意志力耗尽，我们就再也没有能量完成高强度的任务，剩下的时间就只是在“假装学习”了。</p>
+        <p>明白了这个道理之后，我开始做出改变。学习时，我把所有电子产品调成飞行模式并放进书包里；桌面只保留必需的文具、资料和一杯水；学习前先去好洗手间，尽可能减少一切可能的干扰；我也尽量去学校的图书馆学习，一个人安安静静地待着，周围是翻阅书页的声音和自己写字的声音，再加上书籍的清香带来的嗅觉享受，那种氛围让我很容易进入状态，学习也逐渐变成了一种享受。这些方法看起来简单，但效果出乎意料地好。我的学习效率大幅提升，“专时专用”成为了我用最短时间做最精的事的有力支撑。</p>
+
+        <h3>三、考后复盘指方向，合理计划稳落实</h3>
+        <p>效率问题得到了有效解决，可我始终未能突破另一个瓶颈：我很努力地在学，但成绩却没有明显提升。初三上学期，我的年级排名几乎只跌不涨，而身边那些考一次总结一次的同学却在稳步进步。我开始反思：光埋头做题是不够的，关键是要知道自己到底欠缺在哪里。</p>
+        <p>于是我开始尝试考后复盘，并逐渐摸索出一套简单可行的方法。每次大考之后，我会对每一科进行反思：过去一个月，我的听课和作业完成得怎么样？复习情况如何？我的薄弱点具体在哪里？下一阶段我可以怎么改进？几科梳理下来，最薄弱的科目和板块便一目了然，比起只看总分和排名，方向清晰了太多。</p>
+        <p>方向明确了，接下来的问题是：怎么具体落实？我以前很喜欢做长计划，提前一个月把每天的任务都塞得满满当当。但这样的计划往往坚持不了几天——不是不想坚持，而是计划太“周密”了，容不下一点意外。一旦某天有事耽搁，后面的安排就全部乱掉，计划自然崩溃。另外，我还容易贪多，一天排五科，看似面面俱到，实则哪科都没有真正深入。完成计划本身成了目标，有没有真实进步反而没有那么在意了。</p>
+        <p>后来我换了一种思路。先做一次宏观分析，在所有科目中挑出一到两个明显薄弱且提分空间较大的科目，作为下一阶段的重点。然后只做一个星期的周计划，把大规划拆成每天可以完成的小任务。这样一来，计划有了弹性，即便临时有变动也不至于全线崩溃。更重要的是，时间和精力终于集中在了最需要补足的地方。</p>
+        <p>老师们对我提供了非常多的帮助和支持。语文和化学曾经是我最薄弱的两个科目，每一次考试完，语文张诗瑶老师和化学区妍老师都和我一起分析丢分情况，帮助我制订下一个阶段的攻坚计划，为我指明努力的方向。在老师的帮助下，我的语文和化学成绩稳步提升，最终在中考中发挥出了最佳水平。</p>
+
+        <h3>四、照顾好自己，是最高级的备考策略</h3>
+        <p>前面谈了这么多方法，最后我想说一个最根本、也最容易被忽视的问题——照顾好自己。</p>
+        <p>初三这一年我研究了各种学习方法，但最大的感悟是：以上一切方法，都必须建立在身体和精神状态跟得上的前提下。睡觉就是最典型的例子。如果前一天晚上睡够八小时，某项任务我花一小时就能完成；但如果只睡了六小时，同样的任务可能要花两个半小时。另外我还发现，如果长时间不喝水，我的专注力和正确率会明显下滑，连最简单的计算都会出错，而只要补充水分，身体舒适了，大脑也清晰很多。</p>
+        <p>运动在我的备考生活中扮演了重要角色。我尤其喜欢在学校的操场和同学一起长跑，在活动身体的过程中，望着那红墙绿瓦，沐浴着傍晚温暖的阳光，感受温和的春风拂过脸庞，我可以暂时抛开烦恼，专注于当下。</p>
+        <p>音乐在备考阶段也是我喘口气的窗口。我从小学习小提琴，初三时偶尔会去学校的琴房练上一会儿。沉浸在音乐中的时候，压力仿佛随着琴声一点点消散，整个人也慢慢松弛下来。这不仅是繁重学习中的一种解脱，也让我重新积蓄起面对下一阶段的力量。</p>
+        <p>当身体实在扛不住的时候，适当休息也很有必要。二模、三模和中考前的两天，我几乎没怎么学习——不是不想学，而是身体和大脑已经接近透支。当时我也很慌张，但考试结果一次比一次好。所以不必担心适当的休息会影响进度。身体是很诚实的，累了就会进入节能模式。为了让自己在每一天都能全力以赴，我尽量保证休息、饮食、饮水和运动。这些事看起来和学习没有直接关系，但它们决定了你每天能有多少精力真正用在刀刃上。备考是一场长跑，身体跟得上，方法才能持续生效。这不是松懈，而是给自己续航。</p>
+
+        <p>回顾初三这一年，我从失眠崩溃、计划全乱，到逐渐找到属于自己的节奏——每一步都不算顺利，但每一步都没有白走。我也十分感激我初中三年的所有老师，你们给了我太多的支持，如果没有老师们的帮助和引导，我也不会走到今天。上面分享的这些方法，是我在一次次的尝试和调整中慢慢摸索出来的。它们适合我，但未必适用于每一个人。备考的路上没有标准答案，最重要的是在一次次的考试和反思中，找到最适合自己的那条路。</p>
+        <p>如果此刻的你正感到迷茫或疲惫，请相信——这些情绪都是正常的，我也曾经历过，也最终走了出来。希望我的这些体会，能给你带来一点力量或启发。</p>
+        <p>锲而不舍，金石可镂。你付出的每一分努力，都不会白费，它们或许不会立刻显现，但一定会在人生的某个时刻，给你意想不到的回报。祝你在备考路上走稳、走远，抵达自己想去的地方。</p>
+
+        <p><strong>特别鸣谢：</strong><br>
+        语文老师：张诗瑶老师、郑莹老师、王丽丽主任<br>
+        数学老师：卓健民老师、陈武英老师<br>
+        英语老师：梁婷婷老师、王橙橙老师<br>
+        政治老师：姚欣老师、江婉颖老师<br>
+        历史老师：沈倩茹老师、陈艺丹老师<br>
+        物理老师：周攀老师、卢顺兴老师<br>
+        化学老师：区妍老师<br>
+        地理老师：彭海燕老师、谢莹老师<br>
+        生物老师：陈慧老师</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Language learning article -->
+  <div class="modal-overlay" id="modal-language">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-language')">✕</button>
+      <div class="article-tag">Learning · English</div>
+      <h2>First Language vs. Second Language</h2>
+      <div class="article-meta">2026 · 5 min read · Harry Spring</div>
+      <div class="article-body">
+        <p><strong>1. What is the difference between the first language and the second language?</strong></p>
+        <p><strong>2. Why, in the same condition, is it much easier to learn the first language than the others?</strong></p>
+
+        <h3>For the first language</h3>
+        <p>Sensitive period. Before puberty. During the baby period, we have much more brain cells than we ever need, so the brain will automatically delete the brain cells that are useless and solidify neural pathways that are frequently stimulated — or the native language neural pathway. This process enables the brain to have a super strong ability to deal with the first language. However, after puberty, the brain has lost the ability to update, so we cannot just deal with the language that we learn at that time as fluently as when we were young.</p>
+
+        <h3>For the second language</h3>
+        <p>Our brain tends to use the internal speech processing to process the first language while using visual encoding for the second language. The internal speech processing is a default way, but the visual encoding is a second strategy the brain uses while the speech system is not automatic. Research has shown that visual encoding requires much more concentration and energy than the default speech processing.</p>
+        <p>They also have different memorizing systems. The first language depends on instinct. It is a default and automatic way. The second language has no choice but to use declarative memory instead of procedural memory, which means when the second language system is not automatic, it requires conscious review and retelling, and it will cost a lot more energy and concentration.</p>
+
+        <h3>3. How to learn a second language like a native speaker?</h3>
+        <p>The key point is to change the learning goal from understanding the rules to turning the language into a reflex. As a result, if we want to master a language like a native speaker, we must fully say no to translation and giving too much attention to grammar. Instead, we need massive input in the target language and should minimize the use of our native language as much as possible.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+          overlay.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.active').forEach(function(overlay) {
+          overlay.classList.remove('active');
+        });
+        document.body.style.overflow = '';
+      }
+    });
+        function playBili(el) {
+      el.innerHTML = '<iframe src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1GzWR6BEwj&cid=43545922050&p=1&high_quality=1&danmaku=0&autoplay=1" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>';
+      el.style.cursor = 'default';
+      el.onclick = null;
+      el.querySelector('iframe').focus(); // 让播放器直接获得焦点
+    }
+  </script>
+
+</body>
+</html>
